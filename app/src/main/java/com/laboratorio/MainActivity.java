@@ -23,6 +23,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient() {
             // Os arquivos saem de dentro do app, num endereço https (a câmera exige isso).
@@ -67,6 +68,11 @@ public class MainActivity extends Activity {
         if (focus) getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+    }
+
+    // Botão voltar: sai do jogo para o menu; no menu, fecha o app.
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("typeof back==='function'&&back()", r -> { if (!"true".equals(r)) finish(); });
     }
 
     @Override protected void onPause() { super.onPause(); web.onPause(); }

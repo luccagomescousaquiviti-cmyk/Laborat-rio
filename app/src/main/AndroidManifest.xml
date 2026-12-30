@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera.any"/>
-    <application android:label="Laboratorio" android:allowBackup="false"
+    <application android:label="Jogos de Mao" android:allowBackup="false"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
         <activity android:name=".MainActivity" android:exported="true"
             android:screenOrientation="sensorLandscape"
