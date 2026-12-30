@@ -1,0 +1,31 @@
+name: Gerar APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar o rastreador de maos
+        run: |
+          set -e
+          npm pack @mediapipe/tasks-vision@0.10.14
+          tar xzf mediapipe-tasks-vision-*.tgz
+          mkdir -p app/src/main/assets/mp/wasm
+          cp package/vision_bundle.mjs app/src/main/assets/mp/
+          cp package/wasm/* app/src/main/assets/mp/wasm/
+          curl -fL -o app/src/main/assets/mp/hand_landmarker.task \
+            https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laboratorio-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
